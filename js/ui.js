@@ -2,6 +2,18 @@ document.addEventListener("DOMContentLoaded", () => {
   // Init Materialize components
   M.Sidenav.init(document.querySelectorAll(".sidenav"));
 
+  // LEFT sidenav (Add post)
+  const leftMenu = document.querySelector("#add-post-menu");
+  M.Sidenav.init(leftMenu, {
+    edge: "left",
+  });
+
+  // RIGHT sidenav (Pages)
+  const rightMenu = document.querySelector("#pages-menu");
+  M.Sidenav.init(rightMenu, {
+    edge: "right",
+  });
+
   loadPosts();
 
   document.getElementById("addPostBtn").addEventListener("click", addPost);
@@ -20,7 +32,7 @@ function renderPosts(posts) {
 
   posts.forEach((post) => {
     container.innerHTML += `
-      <div class="col s12 m6 l4">
+     <div class="col s12">
         <div class="card">
           <div class="card-content">
             <span class="card-title">${post.title}</span>
