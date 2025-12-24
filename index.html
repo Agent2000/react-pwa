@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link type="text/css" rel="stylesheet" href="css/materialize.min.css" media="screen,projection" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>react-pwa</title>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="blue">
+      <div class="nav-wrapper container">
+        <a href="#" class="brand-logo">Posts App</a>
+
+        <!-- Left menu trigger -->
+        <a href="#" data-target="left-menu" class="sidenav-trigger left">
+          <i class="material-icons">menu</i>
+        </a>
+
+        <!-- Right menu trigger -->
+        <a href="#" data-target="right-menu" class="sidenav-trigger right">
+          <i class="material-icons">add</i>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Left sidenav -->
+    <ul id="left-menu" class="sidenav">
+      <li><a href="#" data-page="home">Home</a></li>
+      <li><a href="#" data-page="about">About</a></li>
+      <li><a href="#" data-page="contact">Contact</a></li>
+    </ul>
+
+    <!-- Right sidenav -->
+    <ul id="right-menu" class="sidenav sidenav-right">
+      <li class="subheader">Add post</li>
+      <li>
+        <div class="container">
+          <div class="input-field">
+            <input id="title" type="text" />
+            <label for="title">Title</label>
+          </div>
+          <div class="input-field">
+            <textarea id="body" class="materialize-textarea"></textarea>
+            <label for="body">Body</label>
+          </div>
+          <button class="btn blue" id="addPostBtn">Add</button>
+        </div>
+      </li>
+    </ul>
+
+    <!-- Main content -->
+    <main class="container">
+      <div id="posts" class="row"></div>
+    </main>
+
+    <script type="text/javascript" src="js/materialize.min.js"></script>
+    <script type="module" src="js/ui.js"></script>
+  </body>
+</html>
