@@ -13,7 +13,17 @@
     <!-- Navbar -->
     <nav class="blue">
       <div class="nav-wrapper container">
-        <a href="#" class="brand-logo" data-page="posts">Posts App</a>
+        <ul class="brand-logo">
+          <li>
+            <a href="#" data-page="posts" data-category="character">Герои</a>
+          </li>
+          <li>
+            <a href="#" data-page="posts" data-category="episode">Эпизоды</a>
+          </li>
+          <li>
+            <a href="#" data-page="posts" data-category="location">Локации</a>
+          </li>
+        </ul>
 
         <!-- Left menu trigger -->
         <a href="#" data-target="add-post-menu" class="sidenav-trigger left">
@@ -56,6 +66,16 @@
 
     <!-- Main content -->
     <main class="container" id="app"></main>
+
+    <!-- DETAILS SIDENAV -->
+    <ul id="details-menu" class="sidenav sidenav-right">
+      <li class="subheader" id="details-title">Details</li>
+      <li>
+        <div class="container" id="details-content">
+          <p>Select an item</p>
+        </div>
+      </li>
+    </ul>
 
     <script type="text/javascript" src="js/materialize.min.js"></script>
     <script type="module" src="js/ui.js"></script>
