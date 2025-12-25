@@ -1,26 +1,15 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Init Materialize components
   M.Sidenav.init(document.querySelectorAll(".sidenav"));
 
-  // LEFT sidenav (Add post)
   const leftMenu = document.querySelector("#add-post-menu");
   M.Sidenav.init(leftMenu, {
     edge: "left",
   });
 
-  // RIGHT sidenav (Pages)
   const rightMenu = document.querySelector("#pages-menu");
   M.Sidenav.init(rightMenu, {
     edge: "right",
   });
-
-  //   document.querySelectorAll("[data-page]").forEach((link) => {
-  //     link.addEventListener("click", (e) => {
-  //       e.preventDefault();
-  //       loadPage(link.dataset.page);
-  //       M.Sidenav.getInstance(pagesMenu).close();
-  //     });
-  //   });
 
   document.addEventListener("click", (e) => {
     const link = e.target.closest("[data-page]");
@@ -37,10 +26,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   loadPage("posts");
-
-  //   loadPosts();
-
-  //   document.getElementById("addPostBtn").addEventListener("click", addPost);
 });
 
 function loadPage(page) {
