@@ -13,7 +13,7 @@
     <!-- Navbar -->
     <nav class="blue">
       <div class="nav-wrapper container">
-        <a href="#" class="brand-logo">Posts App</a>
+        <a href="#" class="brand-logo" data-page="posts">Posts App</a>
 
         <!-- Left menu trigger -->
         <a href="#" data-target="add-post-menu" class="sidenav-trigger left">
@@ -55,13 +55,7 @@
     </ul>
 
     <!-- Main content -->
-    <main class="container">
-      <!-- SPA pages -->
-      <div id="page-content"></div>
-
-      <!-- POSTS (HOME ONLY) -->
-      <div id="posts" class="row"></div>
-    </main>
+    <main class="container" id="app"></main>
 
     <script type="text/javascript" src="js/materialize.min.js"></script>
     <script type="module" src="js/ui.js"></script>

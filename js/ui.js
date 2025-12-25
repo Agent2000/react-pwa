@@ -14,10 +14,48 @@ document.addEventListener("DOMContentLoaded", () => {
     edge: "right",
   });
 
-  loadPosts();
+  //   document.querySelectorAll("[data-page]").forEach((link) => {
+  //     link.addEventListener("click", (e) => {
+  //       e.preventDefault();
+  //       loadPage(link.dataset.page);
+  //       M.Sidenav.getInstance(pagesMenu).close();
+  //     });
+  //   });
 
-  document.getElementById("addPostBtn").addEventListener("click", addPost);
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("[data-page]");
+    if (!link) return;
+
+    e.preventDefault();
+    const page = link.dataset.page;
+
+    loadPage(page);
+    console.log(page);
+
+    const pagesMenu = M.Sidenav.getInstance(document.querySelector("#pages-menu"));
+    if (pagesMenu) pagesMenu.close();
+  });
+
+  loadPage("posts");
+
+  //   loadPosts();
+
+  //   document.getElementById("addPostBtn").addEventListener("click", addPost);
 });
+
+function loadPage(page) {
+  fetch(`pages/${page}.html`)
+    .then((res) => res.text())
+    .then((html) => {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(html, "text/html");
+
+      const main = doc.querySelector("main");
+      document.getElementById("app").innerHTML = main.innerHTML;
+
+      if (page === "posts") loadPosts();
+    });
+}
 
 function loadPosts() {
   fetch("https://jsonplaceholder.typicode.com/posts?_limit=10")
