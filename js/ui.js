@@ -1,12 +1,8 @@
 document.addEventListener("DOMContentLoaded", () => {
   M.Sidenav.init(document.querySelectorAll(".sidenav"));
 
-  const left = document.querySelector("#add-post-menu");
-  const pages = document.querySelector("#pages-menu");
   const details = document.querySelector("#details-menu");
 
-  if (left) M.Sidenav.init(left, { edge: "left" });
-  if (pages) M.Sidenav.init(pages, { edge: "right" });
   if (details) M.Sidenav.init(details, { edge: "right" });
 
   document.addEventListener("click", (e) => {
