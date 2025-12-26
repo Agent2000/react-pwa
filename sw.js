@@ -7,7 +7,9 @@ const ASSETS = [
   "/css/materialize.min.css",
   "/js/app.js",
   "/js/materialize.min.js",
+  "/js/ui.js",
   "https://fonts.googleapis.com/icon?family=Material+Icons",
+  "/manifest.json",
 ];
 
 // install event
@@ -23,5 +25,9 @@ self.addEventListener("activate", (event) => {
 
 // fetch event
 self.addEventListener("fetch", (event) => {
-  console.log("=== fetch ", event.request.url);
+  event.respondWith(
+    caches.match(event.request).then((cacheRes) => {
+      return cacheRes || fetch(event.request);
+    })
+  );
 });
