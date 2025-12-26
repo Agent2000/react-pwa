@@ -1,4 +1,5 @@
 const staticCacheName = "static-site-v1";
+const dynamicCacheName = "dynamic-site-v1";
 
 const ASSETS = [
   "/",
@@ -28,7 +29,12 @@ self.addEventListener("activate", async (event) => {
 self.addEventListener("fetch", (event) => {
   event.respondWith(
     caches.match(event.request).then((cacheRes) => {
-      return cacheRes || fetch(event.request);
+      return cacheRes || fetch(event.request).then(response => {
+        return caches.open(dynamicCacheName).then(cache => {
+            cache.put(event.request.url, response.clone())
+            return response;
+        })
+      });
     })
   );
 });
