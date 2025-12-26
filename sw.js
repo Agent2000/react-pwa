@@ -1,3 +1,10 @@
+// install event
 self.addEventListener("install", (event) => {
-  console.log(" service worker has been installed");
+  console.log("=== Service Worker has been installed");
+});
+
+// ===
+// activate event
+self.addEventListener("activate", (event) => {
+  console.log("=== Service Worker has been activated");
 });
