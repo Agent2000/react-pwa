@@ -1,6 +1,19 @@
+const staticCacheName = "static-site";
+
+const ASSETS = [
+  "/",
+  "/index.html",
+  "/css/style.css",
+  "/css/materialize.min.css",
+  "/js/app.js",
+  "/js/materialize.min.js",
+  "https://fonts.googleapis.com/icon?family=Material+Icons",
+];
+
 // install event
-self.addEventListener("install", (event) => {
-  console.log("=== Service Worker has been installed");
+self.addEventListener("install", async (event) => {
+  const cache = await caches.open(staticCacheName);
+  await cache.addAll(ASSETS);
 });
 
 // activate event
