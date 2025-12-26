@@ -1,4 +1,4 @@
-const staticCacheName = "static-site";
+const staticCacheName = "static-site-v1";
 
 const ASSETS = [
   "/",
@@ -19,8 +19,9 @@ self.addEventListener("install", async (event) => {
 });
 
 // activate event
-self.addEventListener("activate", (event) => {
-  console.log("=== Service Worker has been activated");
+self.addEventListener("activate", async (event) => {
+  const cachesKeysArr = await caches.keys();
+  await Promise.all(cachesKeysArr.filter((key) => key !== staticCacheName).map((key) => caches.delete(key)));
 });
 
 // fetch event
