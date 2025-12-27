@@ -2,6 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
   M.Sidenav.init(document.querySelectorAll(".sidenav"));
 
   const details = document.querySelector("#details-menu");
+  const menu = document.querySelector("#left-menu");
 
   if (details) M.Sidenav.init(details, { edge: "right" });
 
