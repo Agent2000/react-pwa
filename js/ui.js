@@ -20,7 +20,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (pagesMenu) pagesMenu.close();
   });
 
-  loadPage("posts");
+  // loadPage("posts");
+  loadPage("home");
 });
 
 document.addEventListener("click", (e) => {
