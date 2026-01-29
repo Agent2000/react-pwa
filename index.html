@@ -1,19 +1,23 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" href="favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FFE1C4" />
     <link type="text/css" rel="stylesheet" href="css/materialize.min.css" media="screen,projection" />
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="apple-touch-icon" href="assets/icons/icon-192x192.png" />
+    <link rel="apple-mobile-web-status-bar" content="#FFE1C4" />
+    <link rel="manifest" href="manifest.json" />
     <title>react-pwa</title>
   </head>
   <body>
     <!-- Navbar -->
     <nav class="blue">
       <div class="nav-wrapper container">
-        <ul class="brand-logo">
+        <ul class="right">
           <li>
             <a href="#" data-page="posts" data-category="character">Герои</a>
           </li>
@@ -24,11 +28,27 @@
             <a href="#" data-page="posts" data-category="location">Локации</a>
           </li>
         </ul>
+
+        <!-- Left menu trigger -->
+        <ul class="left">
+          <li>
+            <a href="#" data-target="pages-menu" class="sidenav-trigger show-on-large">
+              <i class="material-icons">menu</i>
+            </a>
+          </li>
+        </ul>
       </div>
     </nav>
 
     <!-- Main content -->
     <main class="container" id="app"></main>
+
+    <!-- Left sidenav -->
+    <ul id="pages-menu" class="sidenav sidenav-left">
+      <li><a href="#" data-page="home">Home</a></li>
+      <li><a href="#" data-page="about">About</a></li>
+      <li><a href="#" data-page="contact">Contact</a></li>
+    </ul>
 
     <!-- DETAILS SIDENAV -->
     <ul id="details-menu" class="sidenav sidenav-right">
@@ -41,6 +61,7 @@
     </ul>
 
     <script type="text/javascript" src="js/materialize.min.js"></script>
+    <script src="js/app.js"></script>
     <script type="module" src="js/ui.js"></script>
   </body>
 </html>
